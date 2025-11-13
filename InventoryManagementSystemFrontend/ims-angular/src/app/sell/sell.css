@@ -1,0 +1,107 @@
+/* Container */
+.sell-form-page {
+    max-width: 900px;
+    margin: 1.25rem auto;
+    padding: 24px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Heading */
+.sell-form-page h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin: 0 0 1.25rem 0;
+    background: linear-gradient(90deg, var(--accent-pink, #ff7bcf), var(--accent-violet, #7c6cff));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+/* Flash/message */
+.sell-form-page .message {
+    background: rgba(255, 127, 176, 0.12);
+    border: 1px solid rgba(255, 127, 176, 0.35);
+    color: #7a2552;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+/* Form layout */
+.sell-form-page form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 20px;
+}
+
+.sell-form-page .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.sell-form-page .form-group label {
+    font-size: 0.95rem;
+    color: #2a2a3b;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* Inputs */
+.sell-form-page .form-group input,
+.sell-form-page .form-group select,
+.sell-form-page .form-group textarea,
+.sell-form-page .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 10px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.9);
+}
+
+.sell-form-page .form-group input:focus,
+.sell-form-page .form-group select:focus,
+.sell-form-page .form-group textarea:focus,
+.sell-form-page .form-control:focus {
+    border-color: #7c6cff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124,108,255,0.15);
+}
+
+.sell-form-page .form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+    grid-column: span 2;
+}
+
+/* Submit button */
+.sell-form-page button[type="submit"] {
+    grid-column: span 2;
+    justify-self: end;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--accent-violet, #7c6cff), var(--accent-pink, #ff7bcf));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.sell-form-page button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(124,108,255,0.25);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    .sell-form-page form { grid-template-columns: 1fr; }
+    .sell-form-page .form-group textarea,
+    .sell-form-page button[type="submit"] { grid-column: span 1; }
+}
+    

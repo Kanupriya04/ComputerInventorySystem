@@ -1,0 +1,17 @@
+<div class="pagination-container">
+    <button class="pagination-button"
+        [disabled]="currentPage === 1"
+        (click)="changePage(currentPage - 1)">&laquo; Prev
+    </button>
+    <button *ngFor="let page of pageNumbers"
+        class="pagination-button"
+        [class.active]="currentPage === page"  
+        (click)="changePage(page)">{{ page }}
+    </button>
+
+    <button class="pagination-button"
+        [disabled]="currentPage === totalPages"
+        (click)="changePage(currentPage + 1)">Next &raquo;
+    </button>
+
+</div>

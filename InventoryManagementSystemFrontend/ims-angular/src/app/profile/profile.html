@@ -1,0 +1,31 @@
+<div class="profile-page">
+    <p *ngIf="message" class="message">{{ message }}</p>
+<div *ngIf="user" class="profile-card">
+    <div class="profile-header">
+        <div class="profile-avatar">{{ userInitial }}</div>
+        <div class="profile-title">
+            <h1>Hello {{ user?.name || 'User' }} 👋🏽</h1>
+            <p class="subtitle">Your account information</p>
+        </div>
+    </div>
+    <div class="profile-info">
+        <div class="profile-item">
+            <label>Name:</label>
+            <span>{{ user.name }}</span>
+        </div>
+        <div class="profile-item">
+            <label>Email:</label>
+            <span>{{ user.email }}</span>
+        </div>
+        <div class="profile-item">
+            <label>Phone Number:</label>
+            <span>{{ user.phoneNumber }}</span>
+        </div>
+        <div class="profile-item">
+            <label>Role:</label>
+            <span>{{ user.role }}</span>
+        </div>
+    </div>
+</div>
+
+</div>

@@ -1,0 +1,84 @@
+/* Dashboard layout and theme (teal/blue) */
+.dashboard-container {
+    padding: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dashboard-container h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin: 0 0 20px 0;
+    font-weight: 800;
+    background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.dashboard-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin: 24px 0 36px 0;
+}
+
+.dashboard-controls label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.dashboard-container select {
+    padding: 8px 10px;
+    font-size: 0.95rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.dashboard-container button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #06b6d4, #22d3ee);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.dashboard-container button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.02);
+}
+
+h2 {
+    text-align: center;
+    color: #0f172a;
+}
+
+ngx-charts-bar-vertical,
+ngx-charts-pie-chart {
+    display: block;
+    margin: 0 auto;
+}
+
+.chart-block {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+    .dashboard-container h1 {
+        font-size: 1.6rem;
+    }
+}
+    

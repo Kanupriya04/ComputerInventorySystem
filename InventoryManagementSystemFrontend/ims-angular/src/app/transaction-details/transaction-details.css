@@ -1,0 +1,227 @@
+ 
+.transaction-details-page {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+     
+    /* Section card styles */
+.section-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease;
+    position: relative;
+}
+     
+.section-card:hover { transform: translateY(-4px); }
+
+.section-card:first-of-type {
+    grid-column: 1 / -1;
+}
+
+.section-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    background: linear-gradient(90deg, #06b6d4, #22d3ee);
+}
+     
+    /* Header styles for each section */
+.section-card h1,
+.section-card h2 {
+    margin: 0 0 15px 0;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.section-card h1 {
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.section-card h2 {
+    font-size: 1.25rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+}
+
+/* Header row inside card with action button */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.back-button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.back-button:hover {
+    background-color: #f8fafc;
+    border-color: #d1d5db;
+}
+     
+    /* General text styles */
+.section-card p {
+    margin: 8px 0;
+    font-size: 0.98rem;
+    color: #374151;
+    line-height: 1.6;
+}
+     
+    /* Product image styles */
+     
+.product-image {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px 0 5px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease;
+}
+
+.product-image:hover { transform: scale(1.015); }
+     
+    /* Status update container */
+.transaction-status-update {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+     
+.transaction-status-update label {
+    font-size: 0.95rem;
+    color: #4b5563;
+}
+     
+.transaction-status-update select {
+    padding: 8px 12px;
+    font-size: 0.98rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #f9fafb;
+    color: #374151;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    outline: none;
+}
+     
+.transaction-status-update select:hover { background-color: #eef2f7; }
+.transaction-status-update select:focus { border-color: #7dd3fc; box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.35); }
+     
+    /* Update button styles */
+.transaction-status-update button {
+    padding: 10px 16px;
+    font-size: 0.98rem;
+    background: linear-gradient(90deg, #06b6d4, #22d3ee);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+    box-shadow: 0 4px 10px rgba(34, 211, 238, 0.25);
+}
+     
+.transaction-status-update button:hover { filter: brightness(0.95); }
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    background: #eef2f7;
+    color: #0f172a;
+    border: 1px solid #e5e7eb;
+}
+
+.badge-type { background: #ecfeff; color: #0e7490; border-color: #67e8f9; }
+.badge-pending { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+.badge-processing { background: #f0f9ff; color: #075985; border-color: #7dd3fc; }
+.badge-completed { background: #ecfdf5; color: #065f46; border-color: #86efac; }
+.badge-cancelled { background: #fef2f2; color: #7f1d1d; border-color: #fca5a5; }
+
+/* Message and empty states */
+.message {
+    background: #ecfeff;
+    color: #155e75;
+    border: 1px solid #67e8f9;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.empty {
+    color: #6b7280;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive layout */
+@media (min-width: 900px) {
+    .transaction-details-page {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .transaction-details-page { padding: 18px; }
+    .section-card { padding: 16px; }
+    .transaction-status-update button { width: 100%; }
+}
+
+/* Metrics chips */
+.metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 14px 0;
+}
+
+.metric-chip {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #e5e7eb;
+}
+
+.metric-id { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+.metric-date { background: #ecfeff; color: #0e7490; border-color: #67e8f9; }
+.metric-total { background: #ecfdf5; color: #065f46; border-color: #86efac; }
+.metric-count { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    

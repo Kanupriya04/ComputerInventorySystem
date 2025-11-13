@@ -1,0 +1,73 @@
+<div class="transaction-details-page">
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <ng-container *ngIf="transaction; else notFound">
+    <!-- Transaction Information -->
+    <div class="section-card">
+      <div class="section-header">
+        <h1>Transaction Information</h1>
+        <button class="back-button" (click)="navigateBack()">← Back to Transactions</button>
+      </div>
+
+      <div class="metrics-row">
+        <span class="metric-chip metric-id">#{{ transaction.id }}</span>
+        <span class="metric-chip metric-date">{{ transaction.createdAt | date:'medium' }}</span>
+        <span class="metric-chip metric-total">{{ transaction.totalPrice | currency }}</span>
+        <span class="metric-chip metric-count">{{ transaction.totalProducts }} items</span>
+      </div>
+
+      <p>Type: <span class="badge badge-type">{{ transaction.transactionType }}</span></p>
+      <p>Status: <span class="badge" [ngClass]="'badge-' + (transaction.status || '').toLowerCase()">{{ transaction.status }}</span></p>
+      <p>Total Price: {{ transaction.totalPrice | currency }}</p>
+      <p>Total Products: {{ transaction.totalProducts }}</p>
+      <p>Description: {{ transaction.description }}</p>
+
+      <div *ngIf="transaction.updatedAt">
+        <p>Last Updated: {{ transaction.updatedAt | date:'short' }}</p>
+      </div>
+    </div>
+
+    <!-- Product Information -->
+    <div class="section-card" *ngIf="transaction.product">
+      <h2>Product Information</h2>
+      <p>Name: {{ transaction.product.name || '-' }}</p>
+      <p>SKU: {{ transaction.product.sku || '-' }}</p>
+      <p>Price: {{ transaction.product.price | currency }}</p>
+      <p>Quantity: {{ transaction.product.stockQuantity }}</p>
+      <p>Description: {{ transaction.product.description }}</p>
+      <img *ngIf="transaction.product.imageUrl" [src]="transaction.product.imageUrl" class="product-image" alt="Product image" />
+    </div>
+
+    <!-- User Information -->
+    <div class="section-card" *ngIf="transaction.user">
+      <h2>User Information</h2>
+      <p>Name: {{ transaction.user.name }}</p>
+      <p>Email: {{ transaction.user.email }}</p>
+      <p>Phone Number: {{ transaction.user.phoneNumber }}</p>
+      <p>Role : {{ transaction.user.role }}</p>
+    </div>
+
+    <!-- Supplier Information -->
+    <div class="section-card" *ngIf="transaction.supplier">
+      <h2>Supplier Information</h2>
+      <p>Name: {{ transaction.supplier.name }}</p>
+      <p>Address: {{ transaction.supplier.address }}</p>
+    </div>
+
+    <!-- Update Transaction Status -->
+    <div class="section-card transaction-status-update">
+      <label for="status">Status:</label>
+      <select [(ngModel)]="status" id="status">
+        <option value="PENDING">Pending</option>
+        <option value="PROCESSING">Processing</option>
+        <option value="COMPLETED">Completed</option>
+        <option value="CANCELLED">Cancelled</option>
+      </select>
+      <button (click)="handleUpdateStatus()">Update Status</button>
+    </div>
+  </ng-container>
+
+  <ng-template #notFound>
+    <p class="empty">Transaction not found.</p>
+  </ng-template>
+</div>

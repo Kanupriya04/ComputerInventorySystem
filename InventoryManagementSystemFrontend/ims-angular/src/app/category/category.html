@@ -1,0 +1,27 @@
+<div class="category-page">
+<div *ngIf="message" class="message">
+    {{ message }}   
+</div>
+
+  <div class="category-header">
+    <h1>Categories</h1>
+    <div class="add-cat" *ngIf="canManage()">
+       <input type="text" [(ngModel)]="categoryName" placeholder="Category Name" />
+       <button *ngIf="!isEditing" (click)="addCategory()">Add Category</button>
+       <button *ngIf="isEditing" (click)="editCategory()">Edit Category</button>
+   </div>
+  </div>
+    <!-- Display the categories -->
+
+   <ul *ngIf="categories.length > 0" class="category-list">
+      <li *ngFor="let category of categories" class="category-item">
+        <span>{{ category.name }}</span>
+
+  <div class="category-actions" *ngIf="canManage()">
+   <button class="edit-btn" (click)="handleEditCategory(category)">Edit</button>
+   <button class="delete-btn" (click)="handleDeleteCategory(category.id)">Delete</button>
+  </div>
+
+      </li>
+   </ul>
+</div>

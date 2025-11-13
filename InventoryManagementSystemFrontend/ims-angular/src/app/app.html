@@ -1,0 +1,48 @@
+<div class="dashboard-layout">
+    <div class="sidebar">
+        <h1 class="ims">IMS</h1>
+        <ul class="nav-links">
+            <li class="nav-heading" *ngIf="isAuth()">Overview</li>
+            <li *ngIf="isAuth()">
+                <a routerLink="/dashboard">
+                    <span class="icon" aria-hidden="true">📊</span><span>Dashboard</span>
+                </a>
+            </li>
+            <li *ngIf="isAuth()">
+                <a routerLink="/transaction"><span class="icon" aria-hidden="true">💳</span><span>Transactions</span></a>
+            </li>
+            <li *ngIf="isAuth()">
+                <a routerLink="/purchase"><span class="icon" aria-hidden="true">📦</span><span>Purchase</span></a>
+            </li>
+            <li *ngIf="isAuth()">
+                <a routerLink="/sell"><span class="icon" aria-hidden="true">🛒</span><span>Sell</span></a>
+            </li>
+
+            <li class="nav-heading" *ngIf="isAdmin()">Manage</li>
+            <li *ngIf="isAdmin()">
+                <a routerLink="/category"><span class="icon" aria-hidden="true">🗂️</span><span>Categories</span></a>
+            </li>
+            <li *ngIf="isAdmin()">
+                <a routerLink="/product"><span class="icon" aria-hidden="true">🧩</span><span>Products</span></a>
+            </li>
+            <li *ngIf="isAdmin()">
+                <a routerLink="/supplier"><span class="icon" aria-hidden="true">🧑‍💼</span><span>Suppliers</span></a>
+            </li>
+
+            <li class="nav-heading" *ngIf="isAuth()">Account</li>
+            <li *ngIf="isAuth()"><a routerLink="/profile"><span class="icon" aria-hidden="true">👤</span><span>Profile</span></a></li>
+            <li *ngIf="!isAuth()"><a routerLink="/login"><span class="icon" aria-hidden="true">🔐</span><span>Login</span></a></li>
+            <li *ngIf="!isAuth()"><a routerLink="/register"><span class="icon" aria-hidden="true">✨</span><span>Register</span></a></li>
+
+            <li *ngIf="isAuth()" class="spacer"></li>
+            <li *ngIf="isAuth()"><a (click)="logout()"><span class="icon" aria-hidden="true">🚪</span><span>Logout</span></a></li>
+        </ul>
+
+        
+    </div>
+
+    <!-- Main content will be rendered here -->
+    <div class="main-content">
+          <router-outlet></router-outlet>
+    </div>
+</div>

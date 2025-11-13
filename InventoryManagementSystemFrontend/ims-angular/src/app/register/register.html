@@ -1,0 +1,16 @@
+<div class="auth-container">
+    <h2>Register</h2>
+    <p *ngIf="message" class="message">{{message}}</p>
+
+
+    <form (ngSubmit)="handleSubmit()">
+        
+        <input type="text" placeholder="Enter your username" id="username" [(ngModel)]="formdata.name" name="username" required>
+        <input type="email" placeholder="Enter your email" id="email" [(ngModel)]="formdata.email" name="email" required>
+    <input type="password" placeholder="Enter your password" id="password" [(ngModel)]="formdata.password" name="password" required>
+    <input type="tel" placeholder="Enter your phone number" id="phoneNumber" inputmode="tel" [(ngModel)]="formdata.phoneNumber" name="phoneNumber" required>
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a routerLink="/login" routerLinkActive="router-link-active">Login</a></p>
+</div>

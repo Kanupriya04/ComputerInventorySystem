@@ -1,0 +1,102 @@
+/* Container */
+.transaction-page {
+    padding: 1rem 1.5rem;
+}
+
+.transaction-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.transaction-header h1 {
+    font-size: 1.75rem;
+    margin: 0;
+    background: linear-gradient(90deg, var(--accent-pink, #ff7bcf), var(--accent-violet, #7c6cff));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.transaction-search {
+    display: flex;
+    gap: 10px;
+}
+
+.transaction-search input {
+    min-width: 260px;
+    padding: 10px 12px;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.9);
+}
+
+.transaction-search input:focus {
+    border-color: #7c6cff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124,108,255,0.15);
+}
+
+.transaction-search button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-violet, #7c6cff), var(--accent-pink, #ff7bcf));
+    color: white;
+    cursor: pointer;
+}
+
+.message {
+    background: rgba(255, 127, 176, 0.12);
+    border: 1px solid rgba(255, 127, 176, 0.35);
+    color: #7a2552;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.empty {
+    color: #555;
+    padding: 0.75rem 0.5rem;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.transaction-table thead {
+    background: linear-gradient(90deg, rgba(124,108,255,0.15), rgba(255,123,207,0.15));
+}
+
+.transaction-table th, .transaction-table td {
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.transaction-table tbody tr:hover {
+    background: rgba(124,108,255,0.08);
+}
+
+.transaction-table button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent-violet, #7c6cff), var(--accent-pink, #ff7bcf));
+    color: #fff;
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .transaction-header { flex-direction: column; align-items: flex-start; }
+    .transaction-search input { min-width: 0; width: 100%; }
+}
+    
